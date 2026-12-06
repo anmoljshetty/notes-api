@@ -2,6 +2,7 @@ require('dotenv').config();
 
 const express = require('express');
 const authRoutes = require('./routes/auth');
+const notesRoutes = require('./routes/notes');
 const errorHandler = require('./middleware/errorHandler');
 
 if (!process.env.DATABASE_URL || !process.env.JWT_SECRET) {
@@ -15,6 +16,7 @@ const app = express();
 app.use(express.json());
 
 app.use(authRoutes);
+app.use('/notes', notesRoutes);
 
 app.use((req, res) => {
   res.status(404).json({ error: 'Route not found' });
@@ -23,8 +25,10 @@ app.use((req, res) => {
 app.use(errorHandler);
 
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-  console.log(`Server listening on port ${PORT}`);
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`Server listening on port ${PORT}`);
+  });
+}
 
 module.exports = app;
