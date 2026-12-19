@@ -238,8 +238,7 @@ Response (`200 OK`):
   "message": "Note deleted"
 }
 ```
-
----
+<!-- ---
 
 ## Design Decisions
 
@@ -248,7 +247,7 @@ Response (`200 OK`):
 - **Plain SQL with `pg`:** Queries are small and straightforward here, so writing parameterized SQL (`$1`, `$2`) directly makes it clear what hits Postgres and avoids ORM overhead.
 - **Ownership check inside the SQL query:** Single-note queries filter with `WHERE id = $1 AND user_id = $2` and return `404` when nothing matches. That enforces authorization in one round trip and avoids leaking whether another user's note ID exists (which `403` would reveal).
 
----
+--- -->
 
 ## License
 
