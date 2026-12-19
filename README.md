@@ -250,9 +250,13 @@ Response (`200 OK`):
 
 ---
 
-## Future Work
+## License
+
+This project is licensed under the [MIT License](LICENSE).
+
+<!-- ## Future Work
 
 - Refresh tokens and token revocation/logout
 - Rate limiting on `/login` and `/register` to slow down brute-force attempts
 - Integration tests against a test Postgres database
-- A `Dockerfile` and `docker-compose.yml` to run the API and Postgres together
+- A `Dockerfile` and `docker-compose.yml` to run the API and Postgres together -->
